@@ -12,9 +12,9 @@ description: >
 version: "1.0.0"
 license: MIT
 script: scripts/read-10x-counts-h5.R
-depends: [anndataR]
+depends: [anndataR, BiocJobs, DropletUtils]
 
-container: ghcr.io/kevinrue/dropletutils:devel
+container: ghcr.io/kevinrue/sceli:devel
 
 inputs:
   - name: infile
