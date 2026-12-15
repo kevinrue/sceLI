@@ -7,8 +7,10 @@ Authors@R: c(
 Imports:
     BiocJobs,
     anndataR,
-    kevinrue/DropletUtils,
+    DropletUtils,
     SingleCellExperiment
+Remotes:
+    kevinrue/DropletUtils
 biocViews: 
     SingleCell,
     Sequencing,
