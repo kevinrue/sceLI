@@ -14,7 +14,7 @@
 # Rscript -e 'BiocJobs::biocjobsCLI()' nextflow . read-10x-counts-h5 --out wrappers/read-10x-counts-h5.nf
 # Rscript -e 'BiocJobs::biocjobsCLI()' nextflow . read-10x-counts-h5 --dir wrappers/read-10x-counts-h5
 
-params <- BiocJobs::jobParams("DropletUtils", "read-10x-counts-h5")
+params <- BiocJobs::jobParams("sceLI", "read-10x-counts-h5")
 
 suppressPackageStartupMessages(library(DropletUtils))
 suppressPackageStartupMessages(library(anndataR))
