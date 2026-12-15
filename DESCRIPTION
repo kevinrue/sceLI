@@ -7,7 +7,7 @@ Authors@R: c(
 Imports:
     BiocJobs,
     anndataR,
-    DropletUtils,
+    kevinrue/DropletUtils,
     SingleCellExperiment
 biocViews: 
     SingleCell,
