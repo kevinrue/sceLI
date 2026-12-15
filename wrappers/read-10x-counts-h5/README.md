@@ -23,7 +23,7 @@ Inputs are positional: the files, then every option in the order `meta.yml` list
 
 ## Dependencies
 
-Runs in the container `ghcr.io/kevinrue/dropletutils:devel`.
+Runs in the container `ghcr.io/kevinrue/sceli:devel`.
 
 ## License
 
