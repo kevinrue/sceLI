@@ -5,13 +5,12 @@
 ## time it returns, every value below is typed, validated and defaulted.
 
 ## Test command (R)
-## BiocJobs::runJob(BiocJobs::readJob("inst/biocjobs/read-10x-counts-h5.yaml"), params = list(infile = "test-data/matrix.h5", sample_name = "sample_name", outfile = "sce-h5.h5ad"))
+## BiocJobs::runJob(BiocJobs::readJob("inst/biocjobs/read-10x-counts-h5.yaml"), params = list(infile = "test-data/matrix.h5", sample_name = "my_sample", outfile = "sce-h5.h5ad"))
 
 ## Validation command (Bash)
 ## Rscript -e 'BiocJobs::biocjobsCLI()' validate .
 
 # Rscript -e 'BiocJobs::biocjobsCLI()' galaxy   . read-10x-counts-h5 --out wrappers/read-10x-counts-h5.xml
-# Rscript -e 'BiocJobs::biocjobsCLI()' nextflow . read-10x-counts-h5 --out wrappers/read-10x-counts-h5.nf
 # Rscript -e 'BiocJobs::biocjobsCLI()' nextflow . read-10x-counts-h5 --dir wrappers/read-10x-counts-h5
 
 params <- BiocJobs::jobParams("sceLI", "read-10x-counts-h5")
