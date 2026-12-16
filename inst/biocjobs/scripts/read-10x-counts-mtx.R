@@ -13,7 +13,7 @@
 # Rscript -e 'BiocJobs::biocjobsCLI()' galaxy   . read-10x-counts-mtx --out wrappers/read-10x-counts-mtx.xml
 # Rscript -e 'BiocJobs::biocjobsCLI()' nextflow . read-10x-counts-mtx --dir wrappers/read-10x-counts-mtx
 
-params <- BiocJobs::jobParams("DropletUtils", "read-10x-counts-mtx")
+params <- BiocJobs::jobParams("sceLI", "read-10x-counts-mtx")
 
 suppressPackageStartupMessages(library(DropletUtils))
 suppressPackageStartupMessages(library(anndataR))
