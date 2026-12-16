@@ -19,5 +19,5 @@ jobs:
       - uses: actions/checkout@v7
       - uses: kevinrue/BiocJobs/biocjobs-action@nf-test
         with:
-          base-image: ghcr.io/bioconductor/r-ver:devel
+          base-image: ghcr.io/bioconductor/r-ver:3.24
           image-tag: devel
