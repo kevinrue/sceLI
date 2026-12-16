@@ -14,7 +14,7 @@ license: MIT
 script: scripts/read-10x-counts-mtx.R
 depends: [anndataR]
 
-container: ghcr.io/kevinrue/dropletutils:devel
+container: ghcr.io/kevinrue/sceli:devel
 
 inputs:
   - name: matrix_file

@@ -36,9 +36,6 @@ sce <- DropletUtils::read10xCounts(
   row.names = "symbol"
 )
 
-# Convert from TENxMatrix to avoid a row-column bug during anndataR::write_h5ad()
-counts(sce) <- as(counts(sce), "dgCMatrix")
-
 ## ---- outputs ------------------------------------------------------------
 
 anndataR::write_h5ad(
