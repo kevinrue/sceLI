@@ -9,8 +9,6 @@ Imports:
     anndataR,
     DropletUtils,
     SingleCellExperiment
-Remotes:
-    kevinrue/DropletUtils
 biocViews: 
     SingleCell,
     Sequencing,
