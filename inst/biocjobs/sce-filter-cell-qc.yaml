@@ -81,6 +81,6 @@ tests:                      # exercised by the generated Galaxy wrapper
       max_mt: 0.05
     outputs:
       outfile:
-        file: test-data/sce.filtered.h5ad.h5ad
+        file: test-data/sce.filtered.h5ad
         compare: sim_size
         delta: 3000
