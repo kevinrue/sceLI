@@ -1,0 +1,86 @@
+biocjobs: "1.0"
+name: sce-filter-cell-qc
+package: sceLI
+title: Filter cells by quality control thresholds
+tagline: Filter cells by quality control thresholds (H5AD)
+description: >
+  Filter cells in a SingleCellExperiment object stored in an H5AD file
+  using optional thresholds for UMI counts, detected features and
+  mitochondrial proportion.
+version: "0.1.0"
+license: MIT
+script: scripts/sce-filter-cell-qc.R
+depends: [anndataR, rhdf5]
+
+inputs:
+  - name: infile
+    format: h5ad
+    label: Input H5AD file
+    help: >
+      Input H5AD file.
+
+options:
+  - name: min_umi
+    type: integer
+    required: false
+    default: 0
+    label: Minimum UMI count
+    help: Minimum value of the `sum` cell metadata column.
+
+  - name: max_umi
+    type: integer
+    required: false
+    label: Maximum UMI count
+    help: Maximum value of the `sum` cell metadata column.
+
+  - name: min_features
+    type: integer
+    required: false
+    default: 0
+    label: Minimum detected features
+    help: Minimum value of the `detected` cell metadata column.
+
+  - name: max_features
+    type: integer
+    required: false
+    label: Maximum detected features
+    help: Maximum value of the `detected` cell metadata column.
+
+  - name: min_mt
+    type: float
+    required: false
+    label: Minimum mitochondrial proportion
+    help: Minimum value of the `subset.proportion.MT` cell metadata column.
+
+  - name: max_mt
+    type: float
+    required: false
+    label: Maximum mitochondrial proportion
+    help: Maximum value of the `subset.proportion.MT` cell metadata column.
+
+outputs:
+  - name: outfile
+    format: h5ad
+    label: Output H5AD file
+
+resources:
+  cpus: 1
+  memory_gb: 4
+  disk_gb: 10
+
+# citations:
+#   - doi: 10.1000/your.method.paper
+
+tests:                      # exercised by the generated Galaxy wrapper
+  - inputs: 
+      infile: test-data/sce.rna-qc.h5ad
+      min_umi: 200
+      max_umi: 2500
+      min_features: 2
+      max_features: 2500
+      max_mt: 0.05
+    outputs:
+      outfile:
+        file: test-data/sce.filtered.h5ad.h5ad
+        compare: sim_size
+        delta: 3000
