@@ -4,7 +4,7 @@
 ## defaulted by the time it returns.
 
 # Test command (R)
-## BiocJobs::runJob(BiocJobs::readJob("inst/biocjobs/normalize-rna-counts-se.yaml"), params = list(infile = "test-data/sce.rna-qc.h5ad", outfile = "sce.normalized.h5ad"))
+## BiocJobs::runJob(BiocJobs::readJob("inst/biocjobs/normalize-rna-counts-se.yaml"), params = list(infile = "test-data/sce.rna-qc.h5ad", outfile = "test-data/sce.normalized.h5ad"))
 
 ## Validation command (Bash)
 ## Rscript -e 'BiocJobs::biocjobsCLI()' validate .
@@ -21,6 +21,7 @@ params <- BiocJobs::jobParams("sceLI", "normalize-rna-counts-se")
 
 suppressPackageStartupMessages(library(anndataR))
 suppressPackageStartupMessages(library(scrapper))
+suppressPackageStartupMessages(library(SingleCellExperiment))
 
 sce <- anndataR::read_h5ad(params$infile, as = "SingleCellExperiment")
 
