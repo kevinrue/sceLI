@@ -18,3 +18,5 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: almahmoud/BiocJobs/biocjobs-action@main
+        with:
+          container: ghcr.io/bioconductor/bioconductor:RELEASE_3_24-R-4.6.2
