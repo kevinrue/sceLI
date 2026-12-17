@@ -1,0 +1,77 @@
+biocjobs: "1.0"
+name: run-pca-se
+package: sceLI
+title: run-pca-se
+tagline: one line shown in tool listings
+description: >
+  Longer description of what this job computes, shown to users of the
+  generated wrappers. Two to four sentences.
+version: "0.1.0"
+license: MIT
+script: scripts/run-pca-se.R
+depends: [anndataR, ggplot2]
+
+container: ghcr.io/kevinrue/sceLI:devel
+
+inputs:
+  - name: infile
+    format: h5ad
+    label: Short UI label
+    help: >
+      Longer help text: expected columns, units, how to produce it.
+  - name: features
+    format: txt
+    label: Short UI label
+    help: >
+      Longer help text: expected columns, units, how to produce it.
+
+outputs:
+  - name: outfile
+    format: h5ad
+    label: Short UI label
+  - name: plot_var_explained
+    format: pdf
+    label: Short UI label
+
+options:
+  - name: n_pcs
+    type: float
+    default: 25
+    min: 2
+    label: Number of PCs to retain
+  - name: plot_var_width
+    type: float
+    default: 7
+    min: 1
+    label: Plot width (inches)
+  - name: plot_var_height
+    type: float
+    default: 5
+    min: 1
+    label: Plot height (inches)
+
+resources:
+  cpus: 1
+  memory_gb: 4
+  disk_gb: 10
+
+# citations:
+#   - doi: 10.1000/your.method.paper
+
+tests:
+  - inputs:
+      infile: test-data/sce.normalized.h5ad
+      features: test-data/hvgs.txt
+    options:
+      n_pcs: 25
+      plot_var_width: 7
+      plot_var_height: 5
+    outputs:
+      outfile:
+        file: test-data/sce.pca.h5ad
+        compare: sim_size
+        delta: 3000
+      plot_var_explained:
+        file: test-data/pca_var_explained.pdf
+        compare: sim_size
+        delta: 3000

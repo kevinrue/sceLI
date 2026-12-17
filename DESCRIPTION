@@ -5,9 +5,10 @@ Title: Command Line Wrappers for Single-Cell Analysis
 Authors@R: c(
     person("Kevin", "Rue-Albrecht", role = c("aut", "cre"), email = "kevinrue67@gmail.com", comment = c(ORCID = "0000-0003-3899-3872")))
 Imports:
-    BiocJobs,
     anndataR,
+    BiocJobs,
     DropletUtils,
+    scrapper,
     SingleCellExperiment
 biocViews: 
     SingleCell,
