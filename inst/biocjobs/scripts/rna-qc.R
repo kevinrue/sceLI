@@ -15,11 +15,9 @@
 
 params <- BiocJobs::jobParams("sceLI", "rna-qc")
 
-suppressPackageStartupMessages({
-  library(anndataR)
-  library(scrapper)
-  library(SummarizedExperiment)
-})
+suppressPackageStartupMessages(library(anndataR))
+suppressPackageStartupMessages(library(scrapper))
+suppressPackageStartupMessages(library(SingleCellExperiment))
 
 sce <- anndataR::read_h5ad(params$infile, as = "SingleCellExperiment")
 

@@ -4,7 +4,7 @@
 ## defaulted by the time it returns.
 
 # Test command (R)
-## BiocJobs::runJob(BiocJobs::readJob("inst/biocjobs/run-pca-se.yaml"), params = list(infile = "test-data/sce.normalized.h5ad", features = "test-data/hvgs.txt", n_pcs = 25, plot_var_width = 7, plot_var_height = 5, outfile = "sce.pca.h5ad", plot_var_explained = "pca_var_explained.pdf"))
+## BiocJobs::runJob(BiocJobs::readJob("inst/biocjobs/run-pca-se.yaml"), params = list(infile = "test-data/sce.normalized.h5ad", features = "test-data/hvgs.txt", n_pcs = 25, plot_var_width = 7, plot_var_height = 5, outfile = "test-data/sce.pca.h5ad", plot_var_explained = "test-data/pca_var_explained.pdf"))
 
 ## Validation command (Bash)
 ## Rscript -e 'BiocJobs::biocjobsCLI()' validate .
@@ -19,12 +19,10 @@ params <- BiocJobs::jobParams("sceLI", "run-pca-se")
 ## write every declared output to params$<output name>. Fail loudly with
 ## stop() on bad input; never prompt or open devices interactively.
 
-suppressPackageStartupMessages({
-  library(anndataR)
-  library(ggplot2)
-  library(scrapper)
-  library(SingleCellExperiment)
-})
+suppressPackageStartupMessages(library(anndataR))
+suppressPackageStartupMessages(library(ggplot2))
+suppressPackageStartupMessages(library(scrapper))
+suppressPackageStartupMessages(library(SingleCellExperiment))
 
 sce <- anndataR::read_h5ad(params$infile, as = "SingleCellExperiment")
 
@@ -42,6 +40,10 @@ anndataR::write_h5ad(
   path = params$outfile,
   mode = "w"
 )
+# Warning message:
+# Matrix column names cannot be written to a <HDF5AnnData> object, they will be lost
+# ℹ To write column names for obsm[['PCA']], store it as <data.frame> instead of a double matrix
+# ℹ NOTE: obs_names and var_names are stored separately 
 
 pc_names <- colnames(SingleCellExperiment::reducedDim(sce, "PCA"))
 var_explained <- metadata(sce)$PCA$variance.explained

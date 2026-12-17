@@ -4,7 +4,7 @@
 ## defaulted by the time it returns.
 
 # Test command (R)
-## BiocJobs::runJob(BiocJobs::readJob("inst/biocjobs/run-umap-se.yaml"), params = list(infile = "test-data/sce.pca.h5ad", neighbours = 3, outfile = "sce.umap.h5ad", plot_umap = "umap.pdf", plot_width = 7, plot_height = 5, point_size = 1.5))
+## BiocJobs::runJob(BiocJobs::readJob("inst/biocjobs/run-umap-se.yaml"), params = list(infile = "test-data/sce.pca.h5ad", neighbours = 3, outfile = "test-data/sce.umap.h5ad", plot_umap = "test-data/umap.pdf", plot_width = 7, plot_height = 5, point_size = 1.5))
 
 ## Validation command (Bash)
 ## Rscript -e 'BiocJobs::biocjobsCLI()' validate .
@@ -14,12 +14,10 @@
 
 params <- BiocJobs::jobParams("sceLI", "run-umap-se")
 
-suppressPackageStartupMessages({
-  library(anndataR)
-  library(ggplot2)
-  library(scrapper)
-  library(SingleCellExperiment)
-})
+suppressPackageStartupMessages(library(anndataR))
+suppressPackageStartupMessages(library(ggplot2))
+suppressPackageStartupMessages(library(scrapper))
+suppressPackageStartupMessages(library(SingleCellExperiment))
 
 sce <- anndataR::read_h5ad(params$infile, as = "SingleCellExperiment")
 

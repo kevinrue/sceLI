@@ -12,12 +12,10 @@
 
 params <- BiocJobs::jobParams("sceLI", "cluster-graph-se")
 
-suppressPackageStartupMessages({
-  library(anndataR)
-  library(ggplot2)
-  library(scrapper)
-  library(SingleCellExperiment)
-})
+suppressPackageStartupMessages(library(anndataR))
+suppressPackageStartupMessages(library(ggplot2))
+suppressPackageStartupMessages(library(scrapper))
+suppressPackageStartupMessages(library(SingleCellExperiment))
 
 sce <- anndataR::read_h5ad(params$infile, as = "SingleCellExperiment")
 

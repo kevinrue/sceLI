@@ -19,10 +19,9 @@ params <- BiocJobs::jobParams("sceLI", "choose-rna-hvgs-se")
 ## write every declared output to params$<output name>. Fail loudly with
 ## stop() on bad input; never prompt or open devices interactively.
 
-suppressPackageStartupMessages({
-  library(anndataR)
-  library(scrapper)
-})
+suppressPackageStartupMessages(library(anndataR))
+suppressPackageStartupMessages(library(scrapper))
+suppressPackageStartupMessages(library(SingleCellExperiment))
 
 sce <- anndataR::read_h5ad(params$infile, as = "SingleCellExperiment")
 
