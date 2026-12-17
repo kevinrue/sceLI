@@ -17,7 +17,7 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v7
-      - uses: kevinrue/BiocJobs/biocjobs-action@nf-test
+      - uses: almahmoud/BiocJobs/biocjobs-action
         with:
           base-image: ghcr.io/bioconductor/r-ver:3.24
           image-tag: devel
