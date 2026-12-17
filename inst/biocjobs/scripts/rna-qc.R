@@ -5,7 +5,7 @@
 ## time it returns, every value below is typed, validated and defaulted.
 
 ## Test command (R)
-## BiocJobs::runJob(BiocJobs::readJob("inst/biocjobs/rna-qc.yaml"), params = list(infile = "test-data/sce.h5ad", mitochondrial_prefix = "MT-", num_mads = 3, outfile = "sce.rna-qc.h5ad"))
+## BiocJobs::runJob(BiocJobs::readJob("inst/biocjobs/rna-qc.yaml"), params = list(infile = "test-data/sce.h5ad", mitochondrial_prefix = "MT-", num_mads = 3, outfile = "test-data/sce.rna-qc.h5ad"))
 
 ## Validation command (Bash)
 ## Rscript -e 'BiocJobs::biocjobsCLI()' validate .
