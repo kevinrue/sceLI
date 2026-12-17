@@ -4,7 +4,7 @@
 ## defaulted by the time it returns.
 
 ## Test command (R)
-## BiocJobs::runJob(BiocJobs::readJob("inst/biocjobs/choose-rna-hvgs-se.yaml"), params = list(infile = "test-data/sce.normalized.h5ad", outfile = "hvgs.txt"))
+## BiocJobs::runJob(BiocJobs::readJob("inst/biocjobs/choose-rna-hvgs-se.yaml"), params = list(infile = "test-data/sce.normalized.h5ad", outfile = "test-data/hvgs.txt"))
 
 ## Validation command (Bash)
 ## Rscript -e 'BiocJobs::biocjobsCLI()' validate .
@@ -30,7 +30,7 @@ sce <- chooseRnaHvgs.se(sce)
 
 hvg_rownames <- rownames(sce)[SummarizedExperiment::rowData(sce)$hvg]
 
-write(x = hvg_rownames, file = params$hvgs)
+write(x = hvg_rownames, file = params$outfile)
 
 # TODO: add QC plots outputs
 

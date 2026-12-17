@@ -21,7 +21,7 @@ inputs:
       Longer help text: expected columns, units, how to produce it.
 
 outputs:
-  - name: hvgs
+  - name: outfile
     format: txt
     label: Short UI label
 
